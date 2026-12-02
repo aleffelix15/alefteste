@@ -38,3 +38,6 @@ portfolio/
 benchmark*
 run_experiments.py
 
+
+# Capturas regeneráveis (npm run audit:responsive)
+docs/screenshots/responsive/

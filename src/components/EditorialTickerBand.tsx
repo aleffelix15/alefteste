@@ -1,57 +1,36 @@
 import { useState } from "react";
 
-export const tickerPhrases = [
-  "ENGENHARIA DE SOFTWARE",
-  "ARQUITETURA REACT 19 & TYPESCRIPT",
-  "DIREÇÃO EDITORIAL MONOCROMÁTICA",
-  "01. VERSO — LEITURA PROFUNDA",
-  "02. DECODE — DESIGN GRÁFICO INTERATIVO",
-  "INTERFACES AUTORAIS & CÓDIGO LIMPO",
+const phrases = [
+  "Engenharia de Software",
+  "Interfaces com intenção",
+  "VERSO · e-commerce demonstrativo",
+  "DECODE · narrativa educativa",
+  "NUDEMO · conceito 3D",
+  "Digital by perspective",
 ];
 
 export function EditorialTickerBand() {
   const [paused, setPaused] = useState(false);
-
   return (
-    <div
-      className={`editorial-ticker-band ${paused ? "is-paused" : ""}`}
-      role="region"
-      aria-label="Faixa editorial de temas e projetos"
-    >
-      <div className="ticker-track-viewport">
+    <div className={`ticker ${paused ? "is-paused" : ""}`} role="region" aria-label="Faixa editorial">
+      <div className="ticker-viewport" aria-hidden="true">
         <div className="ticker-track">
-          <div className="ticker-group">
-            {tickerPhrases.map((phrase, idx) => (
-              <span key={idx} className="ticker-item mono">
-                <span className="ticker-dot" aria-hidden="true">◆</span>
-                <span className="ticker-phrase-text">{phrase}</span>
-              </span>
-            ))}
-          </div>
-          <div className="ticker-group" aria-hidden="true">
-            {tickerPhrases.map((phrase, idx) => (
-              <span key={`dup-${idx}`} className="ticker-item mono">
-                <span className="ticker-dot" aria-hidden="true">◆</span>
-                <span className="ticker-phrase-text">{phrase}</span>
-              </span>
-            ))}
-          </div>
+          {[0, 1].map((g) => (
+            <div className="ticker-group" key={g}>
+              {phrases.map((t) => (
+                <span key={t} className="ticker-item">
+                  {t}
+                  <i className="ticker-sep">/</i>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
-
-      <button
-        type="button"
-        className="ticker-pause-btn mono"
-        aria-pressed={paused}
-        aria-label={paused ? "Retomar movimento da faixa editorial" : "Pausar movimento da faixa editorial"}
-        data-magnetic
-        data-cursor="magnetic"
-        onClick={() => setPaused((prev) => !prev)}
-      >
-        <span className="ticker-pause-glyph" aria-hidden="true">
-          {paused ? "▶" : "❚❚"}
-        </span>
-        <span>{paused ? "RETOMAR" : "PAUSAR"}</span>
+      <p className="sr-only">{phrases.join(". ")}.</p>
+      <button type="button" className="ticker-btn mono" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+        {paused ? "Retomar" : "Pausar"}
+        <span className="sr-only"> movimento da faixa</span>
       </button>
     </div>
   );

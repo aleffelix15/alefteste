@@ -1,0 +1,234 @@
+/* ==========================================================================
+   BREAKPOINTS CANÔNICOS (Referência para Media Queries)
+   - --bp-small-mobile: 380px (celulares compactos em retrato)
+   - --bp-mobile:  480px  (celulares em retrato estreitos até padrão)
+   - --bp-tablet:  768px  (transição mobile largo / tablet retrato)
+   - --bp-desktop: 1024px (tablet paisagem / desktop padrão)
+   - --bp-wide:    1280px (telas largas)
+   - paisagem baixa: (max-height: 500px) and (orientation: landscape)
+   ========================================================================== */
+
+/* ==========================================================================
+   FONTES LOCAIS (WOFF2 — SUBSET LATINO & LATINO-EXT)
+   - Playfair Display: Serifada editorial de alto contraste (Títulos & Capítulos)
+   - Bricolage Grotesque: Sans arquitetônica (Corpo & Interface)
+   - DM Mono: Monoespaçada técnica (Numeração, Índices & Metadados)
+   (Instrument Serif descontinuada por escopo tipográfico consolidado)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/playfair-display-600-normal-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/playfair-display-600-normal-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/playfair-display-400-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/playfair-display-400-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/dm-mono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/dm-mono-500-latin.woff2") format("woff2");
+}
+
+/* ==========================================================================
+   TOKENS — DESIGN SYSTEM (PRETO & AZUL TÉCNICO)
+   Paleta: Fundo preto-azulado (#070A10), Superfícies (#0D1420),
+   Azul Elétrico (#1677FF), Azul Claro/Ciano (#49B4FF), Bordas (#202B3A).
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Cores de Superfície & Fundo */
+  --bg-obsidian: #070a10;
+  --bg-subtle: #0a0f18;
+  --bg-concrete: #0d1420;
+  --bg-elevated: #121c2d;
+  --bg-card: rgba(13, 20, 32, 0.88);
+
+  /* Linhas & Bordas Estruturais */
+  --line-hairline: #202b3a;
+  --line-strong: #2c3b50;
+  --line-accent: rgba(73, 180, 255, 0.42);
+
+  /* Tipografia: Contraste Rigoroso WCAG AA */
+  --text-white: #f4f7fb;
+  --text-body: #a3adbd;
+  --text-muted: #8896ab; /* Elevado de #6e7b8f para garantir > 5.5:1 em superfícies */
+  --text-ink: #070a10;
+
+  /* Destaques: Azul Elétrico Principal & Azul Claro / Ciano Técnico */
+  --accent-electric: #1677ff;
+  --accent-electric-hover: #2e86ff;
+  --accent-cyan: #49b4ff;
+  --accent-electric-soft: rgba(22, 119, 255, 0.14);
+  --accent-cyan-soft: rgba(73, 180, 255, 0.1);
+  --accent-electric-glow: rgba(22, 119, 255, 0.36);
+
+  /* Hero & Vinheta Editorial */
+  --hero-fade: #070a10;
+  --hero-fade-rgb: 7, 10, 16;
+  --hero-fade-88: rgba(var(--hero-fade-rgb), 0.88);
+  --hero-fade-42: rgba(var(--hero-fade-rgb), 0.42);
+  --hero-fade-90: rgba(var(--hero-fade-rgb), 0.9);
+  --hero-fade-70: rgba(var(--hero-fade-rgb), 0.7);
+  --grain-color: rgba(255, 255, 255, 0.04);
+
+  /* PERF: Header & Efeitos Glass com alpha elevado para eliminar necessidade de backdrop-filter pesado */
+  --header-bg: rgba(7, 10, 16, 0.94);
+  --header-bg-scrolled: rgba(7, 10, 16, 0.96);
+  --glass-bg: rgba(13, 20, 32, 0.88);
+
+  /* Sombras Semânticas */
+  --shadow-color: 0, 0, 0;
+  --shadow-sm: 0 4px 14px -4px rgba(var(--shadow-color), 0.5);
+  --shadow-md: 0 12px 30px -14px rgba(var(--shadow-color), 0.65);
+  --shadow-lg: 0 18px 42px -16px rgba(var(--shadow-color), 0.78);
+
+  /* Estados: Sucesso & Erro (WCAG AA) */
+  --success-text: #86efac;
+  --success-border: rgba(34, 197, 94, 0.32);
+  --success-bg: rgba(34, 197, 94, 0.08);
+
+  /* Ilhas Escuras Intencionais (Molduras de Mockup, Emblemas) */
+  --surface-inverse: #070a10;
+  --surface-inverse-elevated: #0d1420;
+  --surface-inverse-border: #202b3a;
+  --text-inverse: #f4f7fb;
+  --text-inverse-muted: #8896ab;
+
+  /* Seleção & Foco */
+  --selection-bg: rgba(22, 119, 255, 0.32);
+  --selection-color: #f4f7fb;
+
+  /* Tipografia */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Escala Tipográfica Fluida (clamp) */
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.4375rem);
+  --text-2xl: clamp(1.5rem, 1.35rem + 0.8vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 1.6rem + 1.4vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.9rem + 2vw, 3.25rem);
+
+  /* Espaçamentos Padronizados */
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Raios de Arredondamento */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-full: 9999px;
+
+  /* Curvas & Transições Editoriais de Alta Fluidez */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Dimensões Globais de Layout */
+  --container-max: 1340px;
+  --container-pad: 40px;
+  --header-height: 72px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --container-pad: 20px;
+    --header-height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-pad: 16px;
+    --header-height: 56px;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --container-pad: 14px;
+    --header-height: 54px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --header-height: 52px;
+  }
+}

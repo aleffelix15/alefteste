@@ -7,40 +7,19 @@ import { AboutChapter } from "./components/AboutChapter";
 import { TechChapter } from "./components/TechChapter";
 import { ContactChapter } from "./components/ContactChapter";
 import { Footer } from "./components/Footer";
-import { Preloader } from "./components/Preloader";
 import { initPortfolioMotion } from "./motion";
 
 export default function App() {
-  useEffect(() => {
-    let cleanup: (() => void) | undefined;
-    const timer = window.setTimeout(() => {
-      cleanup = initPortfolioMotion();
-    }, 20);
-    return () => {
-      window.clearTimeout(timer);
-      cleanup?.();
-    };
-  }, []);
+  useEffect(() => initPortfolioMotion(), []);
 
   return (
     <>
-      <Preloader />
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo principal
       </a>
-      <div
-        className="scroll-progress-bar"
-        data-scroll-progress
-        aria-hidden="true"
-      />
-      {/* Cursor editorial contextual para dispositivos com ponteiro fino */}
-      <div
-        className="editorial-cursor"
-        data-editorial-cursor
-        aria-hidden="true"
-      >
-        <span className="editorial-cursor-dot" />
-        <span className="editorial-cursor-label mono" data-editorial-cursor-text />
+      {/* Anel editorial: enriquecimento visual que acompanha o cursor nativo (nunca o substitui). */}
+      <div className="cursor-ring" data-cursor-ring aria-hidden="true">
+        <span className="cursor-ring-label mono" data-cursor-label-text />
       </div>
       <Header />
       <main id="conteudo" tabIndex={-1}>
