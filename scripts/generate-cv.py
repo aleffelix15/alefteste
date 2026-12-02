@@ -29,7 +29,7 @@ class NumberedCanvas(canvas.Canvas):
         self.saveState()
         self.setFont("Helvetica", 8)
         self.setFillColor(colors.HexColor("#64748b"))
-        text = "Álef Felix Teixeira · Portfólio: portfolio-alef-felix.vercel.app · Atualizado em 10/2026"
+        text = "Álef Felix Teixeira · Portfólio: alefteste.vercel.app · Atualizado em 10/2026"
         self.drawCentredString(A4[0] / 2.0, 18, text)
         self.restoreState()
 

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+@font-face{font-family:"Instrument Serif";font-weight:400;src:url("../../public/fonts/instrument-serif-latin-400-normal.woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;src:url("../../public/fonts/instrument-serif-latin-400-italic.woff2")}
+@font-face{font-family:"Manrope";font-weight:200 800;src:url("../../public/fonts/manrope-latin-wght-normal.woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url("../../public/fonts/ibm-plex-mono-latin-400-normal.woff2")}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#F6F4F0;color:#171717;font-family:"Manrope",sans-serif;position:relative;overflow:hidden}
+.frame{position:absolute;inset:28px;border:1px solid rgba(23,23,23,.45)}
+.top{position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:baseline}
+.mark{font-family:"Instrument Serif",serif;font-size:44px;letter-spacing:.04em}
+.mark i{font-style:normal;color:#5C5476}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:#5F5B55}
+h1{position:absolute;left:64px;top:150px;width:680px;font-family:"Instrument Serif",serif;font-weight:400;font-size:100px;line-height:.95;letter-spacing:-.02em}
+h1 em{color:#5C5476}
+.sub{position:absolute;left:64px;bottom:64px;width:490px;font-size:23px;line-height:1.4;color:#4F4B46}
+.photo{position:absolute;right:76px;top:122px;width:330px;height:412px;overflow:hidden;background:#DCD9D2}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04)}
+.card{position:absolute;padding:14px 20px;background:#fff;border:1px solid rgba(23,23,23,.16);box-shadow:0 20px 40px -24px rgba(23,23,23,.45)}
+.card small{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5F5B55}
+.card b{font-family:"Instrument Serif",serif;font-weight:400;font-size:27px}
+.c1{right:370px;bottom:112px}
+.c2{right:40px;top:150px;background:#171717;color:#F6F4F0;border-color:#171717}
+.c2 small{color:#AAA3BD}
+.dot{position:absolute;right:76px;bottom:44px;width:14px;height:14px;border-radius:50%;background:#AAA3BD}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="top"><span class="mark">ALEF<i>.</i></span><span class="meta">Portfólio · 2026</span></div>
+<h1>Building ideas into <em>digital</em> experiences.</h1>
+<p class="sub">Álef Felix Teixeira — estudante de Engenharia de Software e desenvolvedor em formação.</p>
+<div class="photo"><img src="portrait.webp" alt="" /></div>
+<div class="card c1"><small>Assinatura</small><b>Digital by perspective.</b></div>
+<div class="card c2"><small>Formação</small><b>Engenharia de Software</b></div>
+<div class="dot"></div>
+</body>
+</html>

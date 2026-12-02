@@ -111,8 +111,10 @@ test("Assets estáticos críticos existem na pasta public/", () => {
     "public/curriculo-alef-felix.pdf",
     "public/og-image.png",
     "public/favicon.svg",
-    "public/fonts/bricolage-grotesque-latin.woff2",
-    "public/fonts/dm-mono-400-latin.woff2",
+    "public/fonts/instrument-serif-latin-400-normal.woff2",
+    "public/fonts/manrope-latin-wght-normal.woff2",
+    "public/fonts/ibm-plex-mono-latin-400-normal.woff2",
+    "public/apple-touch-icon.png",
     "public/404.html"
   ];
   for (const a of assets) {
@@ -178,6 +180,58 @@ test("Repositório não contém arquivos .env nem padrões de credenciais expost
       assert.ok(!pattern.test(content), `Possível credencial (${pattern}) encontrada no arquivo ${file}`);
     }
   }
+});
+
+
+// 8. CSP: style-src estrito e nenhum style={...} estático no código React
+test("CSP mantém style-src estrito e o código não usa atributos style inline", () => {
+  const csp = JSON.parse(fs.readFileSync("vercel.json", "utf-8")).headers[0].headers.find((h) => h.key === "Content-Security-Policy").value;
+  const styleSrc = csp.match(/style-src\s+([^;]+)/)[1];
+  assert.ok(!styleSrc.includes("unsafe-inline"), "style-src não pode ter 'unsafe-inline'");
+  for (const file of getAllFiles("src", (f) => /\.tsx$/.test(f))) {
+    assert.ok(!/\bstyle=\{/.test(fs.readFileSync(file, "utf-8")), `style={...} encontrado em ${file}`);
+  }
+});
+
+// 9. Integridade de conteúdo
+test("data.ts: sem repoLabel órfão, links https e 'Ver código' condicional", () => {
+  const data = fs.readFileSync("src/data.ts", "utf-8");
+  assert.ok(!/repoLabel/.test(data) || /repoUrl/.test(data), "repoLabel exige repoUrl");
+  for (const m of data.matchAll(/(?:liveUrl|repoUrl):\s*"([^"]+)"/g)) assert.ok(m[1].startsWith("https://"), `URL não-https: ${m[1]}`);
+  const nudemo = data.slice(data.indexOf('id: "nudemo"'), data.indexOf("export const aboutData"));
+  assert.ok(!/repoUrl/.test(nudemo), "NUDEMO não pode ter repoUrl sem repositório confirmado");
+  assert.ok(/project\.repoUrl\s*\?/.test(fs.readFileSync("src/components/ProjectsChapter.tsx", "utf-8")), "'Ver código' deve ser condicional");
+});
+
+test("Conteúdo não contém afirmações não comprovadas", () => {
+  const files = ["src/data.ts", "index.html", ...getAllFiles("src/components", (f) => /\.tsx$/.test(f))];
+  const banned = [/full-?stack/i, /escal[áa]ve/i, /alta performance/i, /\bespecialista\b/i, /em produção/i, /faturamento/i, /depoimento/i];
+  for (const f of files) {
+    const txt = fs.readFileSync(f, "utf-8");
+    for (const re of banned) assert.ok(!re.test(txt), `Termo não comprovado ${re} em ${f}`);
+  }
+});
+
+test("Domínio canônico é idêntico em index.html, sitemap e robots", () => {
+  const site = fs.readFileSync("src/data.ts", "utf-8").match(/url:\s*"(https:\/\/[^"]+)"/)[1];
+  const html = fs.readFileSync("index.html", "utf-8");
+  assert.ok(html.includes(`rel="canonical" href="${site}/"`), "canonical divergente");
+  assert.ok(html.includes(`content="${site}/og-image.png"`), "og:image divergente");
+  assert.ok(fs.readFileSync("public/sitemap.xml", "utf-8").includes(`<loc>${site}/</loc>`), "sitemap divergente");
+  assert.ok(fs.readFileSync("public/robots.txt", "utf-8").includes(`${site}/sitemap.xml`), "robots divergente");
+});
+
+test("Metadados claros; tamanho do PDF vem do arquivo real; PDF válido", () => {
+  const html = fs.readFileSync("index.html", "utf-8");
+  assert.ok(html.includes('name="theme-color" content="#F6F4F0"'), "theme-color deve ser Warm Ivory");
+  assert.ok(html.includes('name="color-scheme" content="light"'), "color-scheme deve ser light");
+  assert.ok(fs.readFileSync("src/data.ts", "utf-8").includes("__CV_SIZE_KB__"), "sizeLabel deve vir do PDF real");
+  assert.strictEqual(fs.readFileSync("public/curriculo-alef-felix.pdf").subarray(0, 5).toString(), "%PDF-");
+});
+
+test("cv.updatedAt coincide com a data impressa pelo gerador do PDF", () => {
+  const upd = fs.readFileSync("src/data.ts", "utf-8").match(/updatedAt:\s*"([^"]+)"/)[1];
+  assert.ok(fs.readFileSync("scripts/generate-cv.py", "utf-8").includes(`Atualizado em ${upd}`), "data do PDF difere de cv.updatedAt");
 });
 
 console.log(`\nResultado dos testes: ${passed} passaram, ${failed} falharam.`);
