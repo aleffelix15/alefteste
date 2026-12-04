@@ -12,11 +12,11 @@ Paleta: Warm Ivory `#F6F4F0` · Ink Black `#171717` · Pure White `#FFFFFF` · S
 ```bash
 npm ci                    # instala (lockfile)
 npm run dev               # desenvolvimento
-npm run build             # tsc + vite build
+npm run build             # tsc + vite build + pré-renderização do HTML (scripts/prerender.mjs)
 npm test                  # testes estáticos (segurança, integridade, consistência de conteúdo)
 npm run test:e2e          # Chrome real sobre dist/ com os cabeçalhos do vercel.json
 npm run test:a11y         # axe-core WCAG 2.2 AA
-npm run audit:responsive  # 14 viewports -> docs/responsive-report.json
+npm run audit:responsive  # 15 viewports -> docs/responsive-report.json
 npm run perf              # LCP/CLS/TBT (headless, indicativo)
 npm run screenshots       # docs/screenshots/
 npm run build:og          # gera public/og-image.png (scripts/og/og.html)
@@ -33,7 +33,10 @@ Os testes de navegador usam `playwright-core` com o Chrome/Edge instalado (defin
 ## Segurança
 CSP estrita (sem `unsafe-inline`/`unsafe-eval`), HSTS, X-Frame-Options, nosniff, Referrer/Permissions-Policy e COOP/CORP em `vercel.json`. Estilos dinâmicos usam CSSOM, nunca atributos `style`.
 
+## Pré-renderização
+O `build` gera o HTML da página no servidor (`src/entry-server.tsx`) e o injeta em `dist/index.html`; no navegador, `main.tsx` usa `hydrateRoot`. O conteúdo aparece antes do JavaScript (melhor LCP) e fica legível sem JS. Componentes não podem ler `window`/`document` durante a renderização — apenas em efeitos e handlers.
+
 ## Documentação de lançamento
-`docs/PRE_LAUNCH_AUDIT.md` · `docs/NEEDS_USER_INPUT.md` · `docs/RELEASE_CHECKLIST.md`
+`AUDITORIA-PORTFOLIO-ALEF.md` · `docs/PRE_LAUNCH_AUDIT.md` · `docs/NEEDS_USER_INPUT.md` · `docs/RELEASE_CHECKLIST.md`
 
 UNLICENSED — Todos os direitos reservados.

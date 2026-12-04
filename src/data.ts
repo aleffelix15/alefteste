@@ -113,7 +113,7 @@ export const projects: ProjectStory[] = [
     tagline: "Loja conceitual de streetwear com catálogo, sacola e checkout de demonstração.",
     summary:
       "Loja digital autoral de streetwear com catálogo interativo, coleções (drops), favoritos salvos no navegador, sacola persistente e cálculo de frete executado no servidor.",
-    stack: ["React 19", "TypeScript", "TanStack Start", "Tailwind CSS 4", "Framer Motion", "Three.js", "Zod", "Vitest", "Vercel"],
+    stack: ["React 19", "TypeScript", "TanStack Start", "Vite 8", "Tailwind CSS 4", "Framer Motion", "Zod", "Vitest", "Vercel"],
     liveUrl: "https://verso-five-psi.vercel.app/",
     liveDomainLabel: "verso-five-psi.vercel.app",
     repoUrl: "https://github.com/aleffelix15/verso",
@@ -133,7 +133,7 @@ export const projects: ProjectStory[] = [
       "Sacola com cálculo de frete em server function, em centavos inteiros.",
       "Favoritos persistidos em localStorage, sem criação de conta.",
       "Estrutura de checkout e rota de webhook com o SDK do Mercado Pago e validação com Zod.",
-      "Elementos 3D com Three.js (@react-three/fiber) e testes com Vitest.",
+      "Testes das regras de negócio com Vitest.",
     ],
     honestLimitations: [
       "Projeto demonstrativo: o catálogo usa dados de exemplo.",
@@ -147,7 +147,7 @@ export const projects: ProjectStory[] = [
       technicalDecisions: [
         "Server functions do TanStack Start para compartilhar tipos entre cliente e servidor.",
         "Tailwind CSS 4 para estilização utilitária consistente.",
-        "Cenas Three.js carregadas de forma tardia para não bloquear o conteúdo principal.",
+        "O visualizador 3D (Three.js) foi removido em 12/2026; a versão publicada não usa cenas 3D.",
         "Vitest para testes das regras de negócio.",
       ],
     },
@@ -187,12 +187,12 @@ export const projects: ProjectStory[] = [
       "Narrativa em capítulos com dois casos fictícios.",
       "Módulos: Triagem Rápida, Linha do Tempo, O Algoritmo, Arquivos Ocultos e Firewall.",
       "Cartas de insights desbloqueáveis e visualização de dados.",
-      "Botão de Saída Rápida, que troca a tela rapidamente para reduzir exposição visual.",
+      "Botão de Saída Rápida, que substitui a página atual pelo Google para reduzir a exposição visual.",
     ],
     honestLimitations: [
       "Conteúdo educativo: não substitui atendimento profissional, jurídico ou de emergência.",
       "A Saída Rápida não garante proteção nem apaga o histórico do navegador.",
-      "Em perigo imediato, ligue 190. Central de Atendimento à Mulher: Ligue 180.",
+      "Em perigo imediato, ligue 190. Central de Atendimento à Mulher: Ligue 180 (gratuito, 24 horas — gov.br/mulheres, conferido em 04/12/2026).",
       "Aplicação 100% no navegador: o progresso fica na sessão local, sem banco de dados.",
     ],
     caseStudy: {
@@ -337,7 +337,7 @@ export const techChapterData = {
   subtitle:
     "Tecnologias presentes nos meus projetos. A lista mostra onde cada uma foi usada — não é uma declaração de domínio completo.",
   repos: [
-    { name: "VERSO", url: "https://github.com/aleffelix15/verso", focus: "React 19, TypeScript, TanStack Start, Tailwind CSS 4, Three.js, Zod, Vitest" },
+    { name: "VERSO", url: "https://github.com/aleffelix15/verso", focus: "React 19, TypeScript, TanStack Start, Tailwind CSS 4, Zod, Vitest" },
     { name: "DECODE", url: "https://github.com/aleffelix15/decode", focus: "React 18, JavaScript, Vite 5, Tailwind CSS 3" },
     { name: "alef.dev", url: "https://github.com/aleffelix15/alef.dev", focus: "React 18, TypeScript, Vite, Tailwind CSS 3, Framer Motion" },
     { name: "NUDEMO (demo)", url: "https://nudem.vercel.app/", focus: "React 18, Vite 5, Three.js, React Three Fiber — código-fonte não publicado" },
@@ -352,7 +352,7 @@ export const techIndexData: TechItem[] = [
   { name: "CSS", category: "frontend", tier: "frequent", role: "Layout, tokens & animação", usedIn: "NUDEMO · este portfólio" },
   { name: "Tailwind CSS", category: "frontend", tier: "frequent", role: "Estilização utilitária", usedIn: "VERSO · DECODE · alef.dev" },
   { name: "Vite", category: "frontend", tier: "frequent", role: "Build & servidor de desenvolvimento", usedIn: "VERSO · DECODE · NUDEMO · alef.dev" },
-  { name: "Three.js", category: "frontend", tier: "projects", role: "Renderização 3D (WebGL)", usedIn: "VERSO · NUDEMO" },
+  { name: "Three.js", category: "frontend", tier: "projects", role: "Renderização 3D (WebGL)", usedIn: "NUDEMO" },
   { name: "Next.js", category: "frontend", tier: "projects", role: "Framework React", usedIn: "Projetos pessoais sem repositório público" },
   { name: "Supabase", category: "backend", tier: "projects", role: "Postgres, autenticação & RLS", usedIn: "Projeto pessoal sem repositório público" },
   { name: "Python", category: "backend", tier: "projects", role: "Scripts de automação", usedIn: "Gerador do currículo deste portfólio" },
@@ -371,5 +371,6 @@ export const contactData = {
 export const footerData = {
   author: "Álef Felix Teixeira",
   role: "Estudante de Engenharia de Software",
-  copyright: `© ${new Date().getFullYear()} Álef Felix Teixeira`,
+  /** Ano usado no HTML pré-renderizado; o Footer o atualiza no navegador. */
+  buildYear: new Date().getFullYear(),
 };

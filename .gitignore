@@ -41,3 +41,6 @@ run_experiments.py
 
 # Capturas regeneráveis (npm run audit:responsive)
 docs/screenshots/responsive/
+
+# Capturas de projetos de terceiros/sem autorização de divulgação (mantidas só localmente)
+docs/audit-2026-12-04/vercel/

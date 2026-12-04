@@ -1,8 +1,14 @@
+import { useEffect, useState } from "react";
 import { footerData, links, site } from "../data";
 import { navItems } from "./Header";
 import { CvButton } from "./CvButton";
 
 export function Footer() {
+  // O HTML é pré-renderizado no build; o ano é confirmado no navegador após a hidratação
+  // para nunca exibir um ano desatualizado nem gerar divergência de hidratação.
+  const [year, setYear] = useState(footerData.buildYear);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -44,7 +50,9 @@ export function Footer() {
         </ul>
       </div>
       <div className="container footer-bottom mono">
-        <span>{footerData.copyright}</span>
+        <span>
+          © {year} {footerData.author}
+        </span>
         <a href="#topo">Voltar ao topo ↑</a>
       </div>
     </footer>

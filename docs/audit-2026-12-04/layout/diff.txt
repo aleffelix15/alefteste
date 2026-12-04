@@ -1,0 +1,35 @@
+
+== 320x568: 9 diferença(s)
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:3  caixa [158,2579,130,31] → [158,2579,68,31]; texto "Tailwind CSS 4" → "Vite 8"
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:4  caixa [20,2618,122,31] → [20,2618,130,31]; texto "Framer Motion" → "Tailwind CSS 4"
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:5  caixa [150,2618,83,31] → [158,2618,122,31]; texto "Three.js" → "Framer Motion"
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:6  caixa [241,2618,45,31] → [20,2657,45,31]
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:7  caixa [20,2657,68,31] → [73,2657,68,31]
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:8  caixa [96,2657,68,31] → [149,2657,68,31]
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>div:7>ul:5>li:2  texto "Cenas Three.js carregadas de forma tardia para não bloquear o conteúdo principal" → "O visualizador 3D (Three.js) foi removido em 12/2026; a versão publicada não usa"
+  div:1>main:3>section:2>div:0>div:1>article:1>div:1>div:7>ul:7>li:2  texto "Em perigo imediato, ligue 190. Central de Atendimento à Mulher: Ligue 180." → "Em perigo imediato, ligue 190. Central de Atendimento à Mulher: Ligue 180 (gratu"
+  div:1>main:3>section:4>div:0>details:3>ul:1>li:0>span:1  texto "React 19, TypeScript, TanStack Start, Tailwind CSS 4, Three.js, Zod, Vitest" → "React 19, TypeScript, TanStack Start, Tailwind CSS 4, Zod, Vitest"
+
+== 390x844: 9 diferença(s)
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:3  caixa [20,2593,130,31] → [20,2593,68,31]; texto "Tailwind CSS 4" → "Vite 8"
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:4  caixa [158,2593,122,31] → [96,2593,130,31]; texto "Framer Motion" → "Tailwind CSS 4"
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:5  caixa [20,2632,83,31] → [234,2593,122,31]; texto "Three.js" → "Framer Motion"
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:6  caixa [111,2632,45,31] → [20,2632,45,31]
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:7  caixa [165,2632,68,31] → [73,2632,68,31]
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:8  caixa [241,2632,68,31] → [149,2632,68,31]
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>div:7>ul:5>li:2  texto "Cenas Three.js carregadas de forma tardia para não bloquear o conteúdo principal" → "O visualizador 3D (Three.js) foi removido em 12/2026; a versão publicada não usa"
+  div:1>main:3>section:2>div:0>div:1>article:1>div:1>div:7>ul:7>li:2  texto "Em perigo imediato, ligue 190. Central de Atendimento à Mulher: Ligue 180." → "Em perigo imediato, ligue 190. Central de Atendimento à Mulher: Ligue 180 (gratu"
+  div:1>main:3>section:4>div:0>details:3>ul:1>li:0>span:1  texto "React 19, TypeScript, TanStack Start, Tailwind CSS 4, Three.js, Zod, Vitest" → "React 19, TypeScript, TanStack Start, Tailwind CSS 4, Zod, Vitest"
+
+== 1440x900: 9 diferença(s)
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:3  caixa [1173,1867,130,31] → [1173,1867,68,31]; texto "Tailwind CSS 4" → "Vite 8"
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:4  caixa [837,1906,122,31] → [837,1906,130,31]; texto "Framer Motion" → "Tailwind CSS 4"
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:5  caixa [967,1906,83,31] → [974,1906,122,31]; texto "Three.js" → "Framer Motion"
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:6  caixa [1058,1906,45,31] → [1104,1906,45,31]
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:7  caixa [1111,1906,68,31] → [1157,1906,68,31]
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>ul:4>li:8  caixa [1187,1906,68,31] → [1233,1906,68,31]
+  div:1>main:3>section:2>div:0>div:1>article:0>div:1>div:7>ul:5>li:2  texto "Cenas Three.js carregadas de forma tardia para não bloquear o conteúdo principal" → "O visualizador 3D (Three.js) foi removido em 12/2026; a versão publicada não usa"
+  div:1>main:3>section:2>div:0>div:1>article:1>div:1>div:7>ul:7>li:2  texto "Em perigo imediato, ligue 190. Central de Atendimento à Mulher: Ligue 180." → "Em perigo imediato, ligue 190. Central de Atendimento à Mulher: Ligue 180 (gratu"
+  div:1>main:3>section:4>div:0>details:3>ul:1>li:0>span:1  texto "React 19, TypeScript, TanStack Start, Tailwind CSS 4, Three.js, Zod, Vitest" → "React 19, TypeScript, TanStack Start, Tailwind CSS 4, Zod, Vitest"
+
+TOTAL: 27

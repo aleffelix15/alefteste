@@ -35,6 +35,9 @@ O PDF **não foi regenerado** e continua com o conteúdo antigo. Confirme:
 ### 5. Repositórios citados na seção Tecnologias que não são públicos
 Entradas **Next.js** e **Supabase** estão marcadas como "projeto pessoal sem repositório público" (Loja de Roupa, ConektaCell, BioStudy/`biomed`: `github.com/aleffelix15/biomed` retorna 404 e a API lista só 6 repositórios públicos: alef.dev, Aleffelix15, alefteste, decode, linkeindprofile, verso). Confirme que são projetos seus e que Next.js/Supabase/Python devem ficar, ou remova-os. O VERSO **não** usa Supabase (o `package.json` não o inclui) — a menção foi removida.
 
+### 6b. VERSO — 3D removido (04/12/2026)
+O deploy de produção do VERSO de 04/12/2026 (commit `aad0ddb`, "Remove 3D viewer, models and three.js dependencies") removeu o Three.js. O portfólio foi atualizado (stack, recursos e tecnologias). Confirme se a remoção é definitiva.
+
 ### 6. VERSO — endereço da demonstração
 O portfólio usa `verso-five-psi.vercel.app` (200). O campo "homepage" do repositório diz `verso-puce.vercel.app` (404). Confirme qual é o correto e atualize o campo do GitHub.
 
@@ -47,7 +50,7 @@ O número não aparece mais como texto, mas continua no link `wa.me` (e no PDF).
 ## MELHORIA
 
 9. **LinkedIn** — não foi possível validar automaticamente (LinkedIn bloqueia robôs, HTTP 999). Abra o link manualmente.
-10. **Foto "studio-desk"** — a imagem conceitual de mesa de trabalho deixou de ser usada (não é do autor). Os arquivos `public/images/studio-desk*` ainda existem; apague se não for reutilizar.
+10. **Foto "studio-desk"** — RESOLVIDO (04/12/2026): os arquivos não usados foram movidos para `archive/legacy-images/` (não são mais publicados).
 11. **Autorização de uso da foto** — o retrato real (selfie) é usado no hero, na seção Sobre e na imagem OG. Confirme que é a imagem que quer divulgar.
 12. **Analytics** — nenhum foi adicionado. `src/analytics.ts` é um stub inofensivo (só chama `window.plausible`/`va` se existirem).
 13. **Deploy e validação dos cabeçalhos na Vercel** — por regra, nada foi publicado. Depois do deploy, rode o checklist em `docs/RELEASE_CHECKLIST.md`.

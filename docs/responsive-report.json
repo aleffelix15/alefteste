@@ -65,6 +65,19 @@
     "touchWarnings": 0
   },
   {
+    "viewport": "430x932",
+    "scrollW": 430,
+    "vw": 430,
+    "overflowing": [],
+    "small": [],
+    "brokenImgs": [],
+    "docH": 10995,
+    "csp": [],
+    "problems": [],
+    "pass": true,
+    "touchWarnings": 0
+  },
+  {
     "viewport": "768x1024",
     "scrollW": 768,
     "vw": 768,

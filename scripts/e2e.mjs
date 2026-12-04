@@ -246,6 +246,22 @@ await test("Cabeçalhos de segurança presentes na resposta final", async (page,
   assert.match((await ctx.request.get(BASE + "/assets/" + fs.readdirSync("dist/assets").find((f) => f.endsWith(".js")))).headers()["cache-control"] ?? "", /immutable/);
 });
 
+await test("HTML pré-renderizado: hero e projetos visíveis sem JavaScript", async (page) => {
+  await page.goto(BASE, { waitUntil: "load" });
+  await assert.doesNotReject(page.locator("#hero-title").waitFor({ state: "visible", timeout: 3000 }));
+  assert.match(await page.locator("#hero-title").innerText(), /Building ideas/);
+  assert.equal(await page.locator("article.project").count(), 3, "3 projetos no HTML estático");
+}, { javaScriptEnabled: false });
+
+await test("Hidratação sem divergências (sem erros de React no console)", async (page) => {
+  const errors = [];
+  page.on("console", (m) => { if (m.type() === "error" || /hydrat/i.test(m.text())) errors.push(m.text()); });
+  await page.goto(BASE, { waitUntil: "networkidle" });
+  await page.waitForTimeout(500);
+  assert.deepEqual(errors, []);
+  assert.match(await page.locator(".footer-bottom").innerText(), new RegExp(String(new Date().getFullYear())));
+});
+
 await close();
 console.log(`\nE2E: ${passed} passaram, ${failed.length} falharam.`);
 process.exit(failed.length ? 1 : 0);

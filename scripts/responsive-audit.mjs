@@ -1,5 +1,5 @@
 /**
- * Auditoria responsiva em 14 viewports (retrato e paisagem).
+ * Auditoria responsiva em 15 viewports (retrato e paisagem).
  * Requer `npm run build`. Serve dist/ com os cabeçalhos reais do vercel.json.
  * Saída: docs/screenshots/responsive/*.png e docs/responsive-report.json.
  */
@@ -7,7 +7,7 @@ import fs from "node:fs";
 import { open, BASE, watch } from "./lib/browser.mjs";
 
 const VIEWPORTS = [
-  [320, 568], [360, 740], [375, 667], [390, 844], [414, 896], [768, 1024], [820, 1180],
+  [320, 568], [360, 740], [375, 667], [390, 844], [414, 896], [430, 932], [768, 1024], [820, 1180],
   [1024, 768], [1180, 820], [1280, 800], [1440, 900], [1920, 1080], [667, 375], [844, 390],
 ];
 const OUT = "docs/screenshots/responsive";
