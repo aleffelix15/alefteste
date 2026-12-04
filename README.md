@@ -1,65 +1,42 @@
-# Álef Felix Teixeira — Portfólio Editorial & Engenharia de Software
+# ALEF — Digital by perspective.
 
-Portfólio autoral concebido sob direção de arte Editorial Técnica & Cinematográfica em tema escuro único, combinando tipografia editorial de alto contraste (*Playfair Display*, *Bricolage Grotesque*, *DM Mono*), fotografia documental e dados reais dos projetos públicos do GitHub (`@aleffelix15`).
+Portfólio de **Álef Felix Teixeira**, estudante de Engenharia de Software e desenvolvedor em formação.
+Direção: Editorial Minimalism + Contemporary Fashion + Digital Design.
 
-## Tech Stack & Requisitos
+## Stack
+React 18 · TypeScript 5 · Vite 6 · CSS próprio · site estático na Vercel. Node ≥ 20.
+Fontes locais (SIL OFL; licenças em `public/fonts/licenses/`): Instrument Serif, Manrope, IBM Plex Mono.
+Paleta: Warm Ivory `#F6F4F0` · Ink Black `#171717` · Pure White `#FFFFFF` · Soft Stone `#DCD9D2` · Muted Lavender `#AAA3BD` · Warm Gray `#77736D`.
 
-- **Ambiente**: Node.js >= 20, npm
-- **Core**: React 18, TypeScript 5.5, Vite 6
-- **Estilização & Motion**: CSS puro moderno (Design Tokens, Grid, Flexbox), Web Animations API, `IntersectionObserver`, `requestAnimationFrame`
-- **Qualidade & Segurança**: CSP estrita, OWASP/HSTS headers, dependências verificadas por `npm audit` no CI
-
-## Comandos & Scripts
-
+## Comandos
 ```bash
-# Instalar dependências
-npm install
-
-# Iniciar servidor de desenvolvimento local
-npm run dev
-
-# Gerar build de produção otimizado (TypeScript + Vite)
-npm run build
-
-# Pré-visualizar o build localmente
-npm run preview
-
-# Executar suíte de testes automatizados (segurança, integridade e assets)
-npm test
-
-# Executar auditoria responsiva opcional em 14 viewports (exige: npx playwright install chromium)
-npm run audit:responsive
-
-# Verificar vulnerabilidades em dependências
-npm audit
+npm ci                    # instala (lockfile)
+npm run dev               # desenvolvimento
+npm run build             # tsc + vite build + pré-renderização do HTML (scripts/prerender.mjs)
+npm test                  # testes estáticos (segurança, integridade, consistência de conteúdo)
+npm run test:e2e          # Chrome real sobre dist/ com os cabeçalhos do vercel.json
+npm run test:a11y         # axe-core WCAG 2.2 AA
+npm run audit:responsive  # 15 viewports -> docs/responsive-report.json
+npm run perf              # LCP/CLS/TBT (headless, indicativo)
+npm run screenshots       # docs/screenshots/
+npm run build:og          # gera public/og-image.png (scripts/og/og.html)
+npm run build:icons       # gera favicon e apple-touch-icon
 ```
+Os testes de navegador usam `playwright-core` com o Chrome/Edge instalado (defina `CHROME_PATH` se necessário) e exigem `npm run build` antes.
 
-## Estrutura do Projeto
+## Regras de conteúdo
+`src/data.ts` não pode afirmar experiência, métrica, cliente ou proficiência sem fonte. O link de código de um projeto só aparece se `repoUrl` existir. `npm test` barra termos como "full-stack" e "escalável".
 
-```text
-portfolio-alef-felix/
-├── public/              # Assets estáticos (fontes woff2, favicons, OG image, PDF do CV)
-│   ├── fonts/           # Subsets de Playfair Display, Bricolage e DM Mono
-│   ├── images/          # Retratos e grafismos em AVIF/WebP
-│   └── screens/         # Capturas reais de tela dos projetos publicados
-├── scripts/             # Scripts de automação (testes de integridade e auditoria responsiva)
-├── src/                 # Código-fonte da aplicação
-│   ├── components/      # Componentes modulares React (Header, Chapters, Footer)
-│   ├── styles/          # Folhas de estilo CSS puro divididas por capítulo e tokens globais
-│   ├── data.ts          # Dados canônicos do portfólio, projetos e biografia
-│   ├── icons.tsx        # Emblemas e ícones vetoriais inline otimizados
-│   └── motion.ts        # Coreografia de animações puras e decodificação monoespaçada
-├── .github/             # Automação de CI (GitHub Actions) e Dependabot
-├── index.html           # Documento HTML com metadados SEO e preload LCP
-└── vercel.json          # Deploy na Vercel com CSP estrita, headers de segurança e cache
-```
+## Currículo
+`scripts/generate-cv.py` (requer `pip install reportlab`) gera `public/curriculo-alef-felix.pdf`. O tamanho exibido no site é lido do arquivo no build. Ao regenerar, atualize `cv.updatedAt` em `src/data.ts` e a data impressa no gerador (o teste confere).
 
-## Deploy & Infraestrutura
+## Segurança
+CSP estrita (sem `unsafe-inline`/`unsafe-eval`), HSTS, X-Frame-Options, nosniff, Referrer/Permissions-Policy e COOP/CORP em `vercel.json`. Estilos dinâmicos usam CSSOM, nunca atributos `style`.
 
-- **Plataforma**: Vercel (Static Site Deployment com `cleanUrls: true`)
-- **Segurança**: CSP estrita sem `unsafe-inline`/`unsafe-eval`, HSTS (2 anos), COOP/CORP same-origin, X-Frame-Options DENY, Permissions-Policy
-- **Cache**: Headers imutáveis para assets versionados e políticas balanceadas para imagens e fontes
+## Pré-renderização
+O `build` gera o HTML da página no servidor (`src/entry-server.tsx`) e o injeta em `dist/index.html`; no navegador, `main.tsx` usa `hydrateRoot`. O conteúdo aparece antes do JavaScript (melhor LCP) e fica legível sem JS. Componentes não podem ler `window`/`document` durante a renderização — apenas em efeitos e handlers.
 
-## Licença
+## Documentação de lançamento
+`AUDITORIA-PORTFOLIO-ALEF.md` · `docs/PRE_LAUNCH_AUDIT.md` · `docs/NEEDS_USER_INPUT.md` · `docs/RELEASE_CHECKLIST.md`
 
-UNLICENSED — Todos os direitos reservados. Código e conteúdo autoral de Álef Felix Teixeira.
+UNLICENSED — Todos os direitos reservados.

@@ -1,17 +1,9 @@
-/* ==========================================================================
-   PORTFÓLIO ÁLEF FELIX — ESTILOS PRINCIPAIS
-   Arquitetura modularizada por domínio / seção.
-   ========================================================================== */
-
+@import "./styles/fonts.css";
 @import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./styles/header.css";
 @import "./styles/hero.css";
-@import "./styles/ticker.css";
+@import "./styles/chapters.css";
 @import "./styles/projects.css";
-@import "./styles/about.css";
-@import "./styles/tech.css";
 @import "./styles/contact.css";
-@import "./styles/cv.css";
-@import "./styles/footer.css";
 @import "./styles/motion.css";

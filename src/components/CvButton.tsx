@@ -1,310 +1,109 @@
-import { useState, useRef, useEffect } from "react";
+import { useRef, useState } from "react";
 import { cv } from "../data";
 import { trackEvent } from "../analytics";
-import { attachMagneticEffect } from "../motion";
 import { RollText } from "./RollText";
 
 interface CvButtonProps {
-  variant?: "primary" | "secondary" | "ghost" | "header" | "footer" | "contact";
+  variant?: "primary" | "secondary" | "header" | "footer" | "drawer" | "contact";
   showMeta?: boolean;
   showViewLink?: boolean;
   label?: string;
-  className?: string;
 }
 
-export function CvButton({
-  variant = "secondary",
-  showMeta = false,
-  showViewLink = false,
-  label = "Baixar CV",
-  className = "",
-}: CvButtonProps) {
-  const [downloadState, setDownloadState] = useState<"idle" | "downloading" | "downloaded">("idle");
-  const mainBtnRef = useRef<HTMLAnchorElement>(null);
+type State = "idle" | "loading" | "started" | "error";
 
-  useEffect(() => {
-    const el = mainBtnRef.current;
-    if (!el || variant === "footer") return;
-    return attachMagneticEffect(el, {
-      strength: variant === "header" ? 0.18 : 0.28,
-      innerSelector: ".btn-cv-content-inner",
-      innerStrength: variant === "header" ? 0.28 : 0.42,
-    });
-  }, [variant]);
+/**
+ * Baixa o PDF e só informa o que realmente aconteceu:
+ * - "Baixando…" enquanto o arquivo é buscado;
+ * - "Download iniciado" quando o navegador recebeu o arquivo e o salvamento foi disparado
+ *   (o navegador não informa quando o usuário conclui/cancela o salvamento);
+ * - mensagem de erro com link alternativo se a busca falhar.
+ * Sem JavaScript, o <a download> nativo continua funcionando.
+ */
+export function CvButton({ variant = "secondary", showMeta = false, showViewLink = false, label = "Baixar currículo" }: CvButtonProps) {
+  const [state, setState] = useState<State>("idle");
+  const resetTimer = useRef<number>(0);
 
-  if (!cv.available) {
-    return null;
-  }
+  if (!cv.available) return null;
 
-  const handleDownloadClick = () => {
-    trackEvent("cv_download", {
-      source: variant,
-      fileName: cv.fileName,
-      url: cv.url,
-    });
-
-    setDownloadState("downloading");
-
-    setTimeout(() => {
-      setDownloadState("downloaded");
-      setTimeout(() => {
-        setDownloadState("idle");
-      }, 2500);
-    }, 1400);
+  const settle = (next: State) => {
+    setState(next);
+    window.clearTimeout(resetTimer.current);
+    if (next === "started" || next === "error") {
+      resetTimer.current = window.setTimeout(() => setState("idle"), 4000);
+    }
   };
 
-  const handleViewClick = () => {
-    trackEvent("cv_view", {
-      source: variant,
-      fileName: cv.fileName,
-      url: cv.url,
-    });
+  const onDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    trackEvent("cv_download", { variant });
+    if (state === "loading") {
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    settle("loading");
+    try {
+      const res = await fetch(cv.url, { cache: "no-cache" });
+      if (!res.ok || !(res.headers.get("content-type") ?? "").includes("pdf")) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const href = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = href;
+      a.download = cv.fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(href), 10000);
+      settle("started");
+    } catch {
+      settle("error");
+    }
   };
 
-  const accessibleLabel = `${label} — Currículo de Álef Felix Teixeira em PDF (${cv.sizeLabel}, atualizado em ${cv.updatedAt})`;
+  const status =
+    state === "loading"
+      ? "Baixando o currículo…"
+      : state === "started"
+      ? "Download iniciado. Verifique a pasta de downloads."
+      : state === "error"
+      ? "Não foi possível baixar agora. Use “Visualizar” para abrir o PDF."
+      : "";
 
-  // Variante Footer: link leve para listagem do rodapé
-  if (variant === "footer") {
-    return (
-      <div className={`cv-footer-wrap ${className}`}>
-        <a
-          href={cv.url}
-          download={cv.fileName}
-          className="footer-nav-link cv-link-footer"
-          data-cursor="magnetic"
-          onClick={handleDownloadClick}
-        >
-          <span>Currículo (PDF)</span>
-          <span className="cv-badge-tiny mono" aria-hidden="true">{cv.sizeLabel.split(" ")[0]}</span>
-        </a>
-      </div>
-    );
-  }
-
-  // Variante Contact: integrado na grade de canais secundários
-  if (variant === "contact") {
-    return (
-      <div className={`contact-cv-block ${className}`}>
-        <a
-          ref={mainBtnRef}
-          href={cv.url}
-          download={cv.fileName}
-          className={`contact-action-btn btn-cv-contact btn-cv-liquid ${
-            downloadState === "downloaded" ? "is-downloaded" : ""
-          } ${downloadState === "downloading" ? "is-downloading" : ""}`}
-          aria-label={accessibleLabel}
-          data-cursor="magnetic"
-          onClick={handleDownloadClick}
-        >
-          <span className="cv-liquid-fill" aria-hidden="true" />
-          <span className="btn-cv-content-inner">
-            {downloadState === "downloading" ? (
-              <>
-                <svg
-                  className="cv-spinner-icon"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" strokeOpacity="0.25" />
-                  <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
-                </svg>
-                <span>Baixando…</span>
-              </>
-            ) : downloadState === "downloaded" ? (
-              <>
-                <svg
-                  className="cv-check-icon"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>Baixado ✓</span>
-              </>
-            ) : (
-              <>
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="btn-cv-download-icon"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <g className="cv-icon-cascade">
-                    <polyline points="7 10 12 15 17 10" className="cv-icon-arrow" />
-                    <line x1="12" y1="15" x2="12" y2="3" className="cv-icon-stem" />
-                  </g>
-                </svg>
-                <RollText text={label} />
-                <span className="btn-arrow" aria-hidden="true">↓</span>
-              </>
-            )}
-          </span>
-
-          <span className="sr-only" aria-live="polite">
-            {downloadState === "downloading"
-              ? "Iniciando download do currículo..."
-              : downloadState === "downloaded"
-              ? "Download do currículo concluído com sucesso."
-              : ""}
-          </span>
-        </a>
-
-        {(showMeta || showViewLink) && (
-          <div className="contact-cv-submeta mono" aria-label="Metadados do currículo">
-            {showMeta && <span>{cv.sizeLabel} · {cv.updatedAt}</span>}
-            {showMeta && showViewLink && <span className="submeta-sep" aria-hidden="true">·</span>}
-            {showViewLink && (
-              <a
-                href={cv.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-cv-view-link"
-                title="Visualizar currículo em nova aba do navegador"
-                aria-label="Visualizar currículo de Álef Felix Teixeira em nova aba"
-                data-cursor="magnetic"
-                onClick={handleViewClick}
-              >
-                Visualizar ↗
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-    );
-  }
+  const text = state === "loading" ? "Baixando…" : state === "started" ? "Download iniciado" : label;
 
   return (
-    <div className={`cv-button-container cv-variant-${variant} ${className}`}>
-      <div className="cv-action-row">
+    <div className={`cv cv--${variant}`}>
+      <div className="cv-row">
         <a
-          ref={mainBtnRef}
           href={cv.url}
           download={cv.fileName}
-          className={`btn-cv-action btn-cv-${variant} btn-cv-liquid ${
-            downloadState === "downloaded" ? "is-downloaded" : ""
-          } ${downloadState === "downloading" ? "is-downloading" : ""}`}
-          aria-label={accessibleLabel}
-          data-cursor="magnetic"
-          onClick={handleDownloadClick}
+          className={`cv-btn cv-btn--${variant} ${state !== "idle" ? `is-${state}` : ""}`}
+          onClick={onDownload}
+          aria-describedby={showMeta ? "cv-meta" : undefined}
         >
-          <span className="cv-liquid-fill" aria-hidden="true" />
-          <span className="btn-cv-content-inner">
-            {downloadState === "downloading" ? (
-              <>
-                <svg
-                  className="cv-spinner-icon"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" strokeOpacity="0.25" />
-                  <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
-                </svg>
-                <span>Baixando…</span>
-              </>
-            ) : downloadState === "downloaded" ? (
-              <>
-                <svg
-                  className="cv-check-icon"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>Baixado ✓</span>
-              </>
-            ) : (
-              <>
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="btn-cv-download-icon"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <g className="cv-icon-cascade">
-                    <polyline points="7 10 12 15 17 10" className="cv-icon-arrow" />
-                    <line x1="12" y1="15" x2="12" y2="3" className="cv-icon-stem" />
-                  </g>
-                </svg>
-                <RollText text={label} />
-              </>
-            )}
-          </span>
-
-          {/* Feedback para leitores de tela */}
-          <span className="sr-only" aria-live="polite">
-            {downloadState === "downloading"
-              ? "Iniciando download do currículo..."
-              : downloadState === "downloaded"
-              ? "Download do currículo concluído com sucesso."
-              : ""}
-          </span>
+          {variant === "footer" ? <span>{text}</span> : <RollText text={text} />}
+          <span className="cv-arrow" aria-hidden="true">↓</span>
         </a>
-
-        {/* Botão de Visualização em Nova Aba */}
-        {showViewLink && (
+        {(showViewLink || state === "error") && (
           <a
             href={cv.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-cv-view-inline mono"
-            title="Visualizar currículo em nova aba do navegador"
-            aria-label="Visualizar currículo de Álef Felix Teixeira em nova aba"
-            data-magnetic
-            data-cursor="magnetic"
-            onClick={handleViewClick}
+            className="cv-view mono"
+            onClick={() => trackEvent("cv_view", { variant })}
           >
-            <span>Visualizar</span>
-            <span aria-hidden="true">↗</span>
+            Visualizar ↗<span className="sr-only"> (abre em nova aba)</span>
           </a>
         )}
       </div>
-
-      {/* Metadados Técnicos de Auditoria */}
       {showMeta && (
-        <div className="cv-meta-caption mono" aria-hidden="true">
-          <span className="cv-meta-pill">{cv.sizeLabel}</span>
-          <span className="cv-meta-dot">·</span>
-          <span>Atualizado em {cv.updatedAt}</span>
-        </div>
+        <p id="cv-meta" className="cv-meta mono">
+          PDF · {cv.sizeLabel.replace(" · PDF", "")} · atualizado em {cv.updatedAt}
+        </p>
       )}
+      <span className={`cv-status ${state === "error" ? "is-error" : ""}`} role="status" aria-live="polite">
+        {status}
+      </span>
     </div>
   );
 }
